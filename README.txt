@@ -1,7 +1,7 @@
 =========================================================
 SIGNATURE FORGERY DETECTION PROJECT
 =========================================================
-Author: [YOUR NAME]
+Author: Naveen Raj S
 Roll No: 2116230701395
 Subject: Computer Vision & Image Processing
 Topic No: 34
