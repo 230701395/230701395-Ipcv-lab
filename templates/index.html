@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignGuard AI | Forensic Analysis</title>
+    
+    <!-- React & ReactDOM via CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Custom Hook to count up numbers
+        function useCountUp(end, duration = 1000) {
+            const [count, setCount] = useState(0);
+            useEffect(() => {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    setCount(Math.floor(progress * end));
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }, [end, duration]);
+            return count;
+        }
+
+        // Metrics Dashboard Component
+        function MetricsDashboard() {
+            const [metrics, setMetrics] = useState(null);
+
+            useEffect(() => {
+                fetch('/metrics')
+                    .then(res => res.json())
+                    .then(data => setMetrics(data.confusion_matrix))
+                    .catch(err => console.error("Metrics error:", err));
+            }, []);
+
+            if (!metrics) return null;
+
+            return (
+                <div className="panel metrics-panel">
+                    <h2><i data-lucide="activity"></i> SYSTEM METRICS</h2>
+                    <div className="metrics-grid">
+                        <div className="metric-cell true-gen">
+                            <div className="metric-label">True Genuine (Correct)</div>
+                            <div className="metric-value"><CountUp value={metrics.true_genuine} /></div>
+                        </div>
+                        <div className="metric-cell false-forg">
+                            <div className="metric-label">False Forged (Error)</div>
+                            <div className="metric-value"><CountUp value={metrics.false_forged} /></div>
+                        </div>
+                        <div className="metric-cell false-gen">
+                            <div className="metric-label">False Genuine (Critical Error)</div>
+                            <div className="metric-value"><CountUp value={metrics.false_genuine} /></div>
+                        </div>
+                        <div className="metric-cell true-forg">
+                            <div className="metric-label">True Forged (Correct)</div>
+                            <div className="metric-value"><CountUp value={metrics.true_forged} /></div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function CountUp({ value }) {
+            const count = useCountUp(value, 1500);
+            return <span>{count}</span>;
+        }
+
+        // Radial Arc Gauge Component
+        function RadialGauge({ percentage, isGenuine }) {
+            const radius = 70;
+            const circumference = 2 * Math.PI * radius;
+            const strokeDashoffset = circumference - (percentage / 100) * circumference;
+            const themeClass = isGenuine ? "genuine-theme" : "forged-theme";
+
+            return (
+                <div className={`gauge-container ${themeClass}`}>
+                    <svg className="gauge-svg">
+                        <circle cx="75" cy="75" r={radius} className="gauge-bg" />
+                        <circle 
+                            cx="75" cy="75" r={radius} 
+                            className="gauge-fill" 
+                            style={{ strokeDashoffset }}
+                        />
+                    </svg>
+                    <div className="gauge-text">
+                        {percentage.toFixed(1)}%
+                    </div>
+                </div>
+            );
+        }
+
+        // Main App Component
+        function App() {
+            const [file, setFile] = useState(null);
+            const [preview, setPreview] = useState(null);
+            const [status, setStatus] = useState('idle'); // idle, loading, results, error
+            const [result, setResult] = useState(null);
+            const [errorMsg, setErrorMsg] = useState("");
+            
+            const fileInputRef = useRef(null);
+
+            useEffect(() => {
+                // Initialize lucide icons after render
+                lucide.createIcons();
+            });
+
+            const handleDragOver = (e) => { e.preventDefault(); };
+            const handleDrop = (e) => {
+                e.preventDefault();
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    processFile(e.dataTransfer.files[0]);
+                }
+            };
+            const handleChange = (e) => {
+                if (e.target.files && e.target.files.length > 0) {
+                    processFile(e.target.files[0]);
+                }
+            };
+
+            const processFile = (selectedFile) => {
+                if (!selectedFile.type.startsWith('image/')) {
+                    setErrorMsg("Invalid file type. Please upload an image.");
+                    setStatus('error');
+                    return;
+                }
+                setFile(selectedFile);
+                setPreview(URL.createObjectURL(selectedFile));
+                setStatus('idle');
+            };
+
+            const analyzeSignature = () => {
+                if (!file) return;
+                setStatus('loading');
+                
+                const formData = new FormData();
+                formData.append('file', file);
+
+                fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        setResult(data);
+                        setStatus('results');
+                    } else {
+                        setErrorMsg(data.error);
+                        setStatus('error');
+                    }
+                })
+                .catch(err => {
+                    setErrorMsg("Connection to forensic server lost.");
+                    setStatus('error');
+                });
+            };
+
+            const resetApp = () => {
+                setFile(null);
+                setPreview(null);
+                setResult(null);
+                setStatus('idle');
+                if(fileInputRef.current) fileInputRef.current.value = "";
+            };
+
+            return (
+                <div>
+                    <header className="header">
+                        <h1>SIGN<span className="accent">GUARD</span> AI</h1>
+                        <p>SECURE FORENSIC FORGERY DETECTION TERMINAL</p>
+                    </header>
+
+                    {status === 'idle' && (
+                        <div className="panel upload-panel">
+                            <div 
+                                className={`upload-zone ${file ? 'active' : ''}`}
+                                onDragOver={handleDragOver}
+                                onDrop={handleDrop}
+                                onClick={() => fileInputRef.current.click()}
+                            >
+                                <i data-lucide={file ? "check-circle" : "scan-line"} className="upload-icon"></i>
+                                {file ? (
+                                    <>
+                                        <h3>TARGET ACQUIRED</h3>
+                                        <p>{file.name}</p>
+                                    </>
+                                ) : (
+                                    <>
+                                        <h3>UPLOAD SIGNATURE SCAN</h3>
+                                        <p>Drag and drop or click to select file</p>
+                                    </>
+                                )}
+                                <input 
+                                    type="file" 
+                                    ref={fileInputRef} 
+                                    style={{display: 'none'}} 
+                                    onChange={handleChange}
+                                    accept="image/*"
+                                />
+                            </div>
+                            
+                            {file && (
+                                <div style={{textAlign: 'center'}}>
+                                    <button className="btn-analyze" onClick={analyzeSignature}>
+                                        <i data-lucide="cpu"></i> INITIATE ANALYSIS
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    {status === 'loading' && (
+                        <div className="panel loading-container">
+                            <i data-lucide="loader" className="upload-icon" style={{animation: 'spin 2s linear infinite'}}></i>
+                            <div className="loading-text">SCANNING SIGNATURE... EXTRACTING HOG & HU MOMENTS...</div>
+                        </div>
+                    )}
+
+                    {status === 'error' && (
+                        <div className="panel error-card">
+                            <h2><i data-lucide="alert-triangle"></i> SYSTEM ERROR</h2>
+                            <p>{errorMsg}</p>
+                            <div className="controls">
+                                <button className="btn-reset" onClick={resetApp}>RETRY</button>
+                            </div>
+                        </div>
+                    )}
+
+                    {status === 'results' && result && (
+                        <div className="panel">
+                            <div className="results-grid">
+                                <div className="result-card">
+                                    <h3>SUBJECT SCAN</h3>
+                                    <div className="image-wrapper">
+                                        <img src={preview} alt="Original Signature" />
+                                    </div>
+                                </div>
+                                <div className="result-card">
+                                    <h3>HOG HEATMAP VISUALIZATION</h3>
+                                    <div className="image-wrapper">
+                                        <img src={`data:image/png;base64,${result.hog_heatmap}`} alt="HOG Heatmap" />
+                                        <div className="hog-sweep"></div>
+                                    </div>
+                                </div>
+                                <div className="result-card verdict-card">
+                                    <h3>ANALYSIS VERDICT</h3>
+                                    
+                                    <RadialGauge 
+                                        percentage={result.confidence} 
+                                        isGenuine={result.prediction.toUpperCase() === 'GENUINE'} 
+                                    />
+                                    
+                                    <div className={`verdict-badge ${result.prediction.toUpperCase() === 'GENUINE' ? 'genuine-theme' : 'forged-theme'}`}>
+                                        {result.prediction.toUpperCase() === 'GENUINE' ? (
+                                            <><i data-lucide="shield-check"></i> GENUINE</>
+                                        ) : (
+                                            <><i data-lucide="shield-alert"></i> FORGED</>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="controls">
+                                <button className="btn-reset" onClick={resetApp}>NEW SCAN</button>
+                            </div>
+                        </div>
+                    )}
+
+                    <MetricsDashboard />
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Project Specific Data
+data/
+temp_uploads/
+
+# We will keep models/ and output/ unless they are too large, 
+# but usually GitHub blocks files > 100MB. 
+# If your svm_model.pkl is small, you can leave it.
+# models/

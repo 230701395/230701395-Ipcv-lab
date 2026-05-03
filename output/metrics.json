@@ -1,0 +1,8 @@
+{
+    "confusion_matrix": {
+        "true_genuine": 1,
+        "false_forged": 7,
+        "false_genuine": 4,
+        "true_forged": 4
+    }
+}

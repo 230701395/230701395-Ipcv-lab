@@ -1,0 +1,242 @@
+[
+    {
+        "filename": "forged_001.png",
+        "path": "data/forged\\forged_001.png",
+        "prediction": "FORGED",
+        "confidence": 2.7034929102118648
+    },
+    {
+        "filename": "forged_002.png",
+        "path": "data/forged\\forged_002.png",
+        "prediction": "FORGED",
+        "confidence": 2.6985469759589824
+    },
+    {
+        "filename": "forged_003.png",
+        "path": "data/forged\\forged_003.png",
+        "prediction": "FORGED",
+        "confidence": 2.701284107395579
+    },
+    {
+        "filename": "forged_004.png",
+        "path": "data/forged\\forged_004.png",
+        "prediction": "GENUINE",
+        "confidence": 11.492930288844033
+    },
+    {
+        "filename": "forged_005.png",
+        "path": "data/forged\\forged_005.png",
+        "prediction": "FORGED",
+        "confidence": 2.705675426372972
+    },
+    {
+        "filename": "forged_006.png",
+        "path": "data/forged\\forged_006.png",
+        "prediction": "FORGED",
+        "confidence": 2.7001596617804555
+    },
+    {
+        "filename": "forged_007.png",
+        "path": "data/forged\\forged_007.png",
+        "prediction": "FORGED",
+        "confidence": 2.6985245532689275
+    },
+    {
+        "filename": "forged_008.png",
+        "path": "data/forged\\forged_008.png",
+        "prediction": "FORGED",
+        "confidence": 2.7017721591883923
+    },
+    {
+        "filename": "forged_009.png",
+        "path": "data/forged\\forged_009.png",
+        "prediction": "FORGED",
+        "confidence": 13.61177645994973
+    },
+    {
+        "filename": "forged_010.png",
+        "path": "data/forged\\forged_010.png",
+        "prediction": "FORGED",
+        "confidence": 2.7055261093062493
+    },
+    {
+        "filename": "forged_011.png",
+        "path": "data/forged\\forged_011.png",
+        "prediction": "FORGED",
+        "confidence": 2.6993895589723156
+    },
+    {
+        "filename": "forged_012.png",
+        "path": "data/forged\\forged_012.png",
+        "prediction": "FORGED",
+        "confidence": 2.7021299403872945
+    },
+    {
+        "filename": "forged_013.png",
+        "path": "data/forged\\forged_013.png",
+        "prediction": "FORGED",
+        "confidence": 2.7059013696185716
+    },
+    {
+        "filename": "forged_014.png",
+        "path": "data/forged\\forged_014.png",
+        "prediction": "FORGED",
+        "confidence": 18.093915552600038
+    },
+    {
+        "filename": "forged_015.png",
+        "path": "data/forged\\forged_015.png",
+        "prediction": "FORGED",
+        "confidence": 2.7026293718099956
+    },
+    {
+        "filename": "forged_016.png",
+        "path": "data/forged\\forged_016.png",
+        "prediction": "FORGED",
+        "confidence": 2.7056649644964925
+    },
+    {
+        "filename": "forged_017.png",
+        "path": "data/forged\\forged_017.png",
+        "prediction": "FORGED",
+        "confidence": 2.7017538084926978
+    },
+    {
+        "filename": "forged_018.png",
+        "path": "data/forged\\forged_018.png",
+        "prediction": "FORGED",
+        "confidence": 20.923395804309152
+    },
+    {
+        "filename": "forged_019.png",
+        "path": "data/forged\\forged_019.png",
+        "prediction": "FORGED",
+        "confidence": 2.700867187570139
+    },
+    {
+        "filename": "forged_020.png",
+        "path": "data/forged\\forged_020.png",
+        "prediction": "FORGED",
+        "confidence": 2.7005910843258127
+    },
+    {
+        "filename": "forged_021.png",
+        "path": "data/forged\\forged_021.png",
+        "prediction": "FORGED",
+        "confidence": 2.7031196223636558
+    },
+    {
+        "filename": "forged_022.png",
+        "path": "data/forged\\forged_022.png",
+        "prediction": "FORGED",
+        "confidence": 2.701584674894752
+    },
+    {
+        "filename": "forged_023.png",
+        "path": "data/forged\\forged_023.png",
+        "prediction": "FORGED",
+        "confidence": 2.699692378721106
+    },
+    {
+        "filename": "forged_024.png",
+        "path": "data/forged\\forged_024.png",
+        "prediction": "FORGED",
+        "confidence": 2.7058203442278965
+    },
+    {
+        "filename": "forged_025.png",
+        "path": "data/forged\\forged_025.png",
+        "prediction": "GENUINE",
+        "confidence": 10.809630601664297
+    },
+    {
+        "filename": "forged_026.png",
+        "path": "data/forged\\forged_026.png",
+        "prediction": "FORGED",
+        "confidence": 13.611767820230003
+    },
+    {
+        "filename": "forged_027.png",
+        "path": "data/forged\\forged_027.png",
+        "prediction": "FORGED",
+        "confidence": 2.701354416837513
+    },
+    {
+        "filename": "forged_028.png",
+        "path": "data/forged\\forged_028.png",
+        "prediction": "FORGED",
+        "confidence": 44.17152505807264
+    },
+    {
+        "filename": "forged_029.png",
+        "path": "data/forged\\forged_029.png",
+        "prediction": "FORGED",
+        "confidence": 2.70361602038679
+    },
+    {
+        "filename": "forged_030.png",
+        "path": "data/forged\\forged_030.png",
+        "prediction": "FORGED",
+        "confidence": 2.705487274731976
+    },
+    {
+        "filename": "forged_031.png",
+        "path": "data/forged\\forged_031.png",
+        "prediction": "FORGED",
+        "confidence": 2.7006836466807678
+    },
+    {
+        "filename": "forged_032.png",
+        "path": "data/forged\\forged_032.png",
+        "prediction": "FORGED",
+        "confidence": 34.83976792100565
+    },
+    {
+        "filename": "forged_033.png",
+        "path": "data/forged\\forged_033.png",
+        "prediction": "FORGED",
+        "confidence": 2.702688257687028
+    },
+    {
+        "filename": "forged_034.png",
+        "path": "data/forged\\forged_034.png",
+        "prediction": "FORGED",
+        "confidence": 2.6995686917132904
+    },
+    {
+        "filename": "forged_035.png",
+        "path": "data/forged\\forged_035.png",
+        "prediction": "FORGED",
+        "confidence": 2.703094595119524
+    },
+    {
+        "filename": "forged_036.png",
+        "path": "data/forged\\forged_036.png",
+        "prediction": "FORGED",
+        "confidence": 2.7034627401669624
+    },
+    {
+        "filename": "forged_037.png",
+        "path": "data/forged\\forged_037.png",
+        "prediction": "FORGED",
+        "confidence": 2.703829120810108
+    },
+    {
+        "filename": "forged_038.png",
+        "path": "data/forged\\forged_038.png",
+        "prediction": "FORGED",
+        "confidence": 2.6990297048798984
+    },
+    {
+        "filename": "forged_039.png",
+        "path": "data/forged\\forged_039.png",
+        "prediction": "GENUINE",
+        "confidence": 12.76587046093726
+    },
+    {
+        "filename": "forged_040.png",
+        "path": "data/forged\\forged_040.png",
+        "prediction": "GENUINE",
+        "confidence": 10.738367818834467
+    }
+]

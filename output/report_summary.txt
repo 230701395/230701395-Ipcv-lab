@@ -1,0 +1,81 @@
+=========================================================
+REPORT CONTENT SUMMARY
+=========================================================
+
+What is signature forgery detection and why it matters
+---------------------------------------------------------
+Signature forgery detection is the biometric process of verifying the authenticity of a handwritten signature. It is a critical component of fraud prevention in financial, legal, and administrative sectors. By distinguishing between genuine signatures and fraudulent copies, organizations can prevent identity theft and unauthorized transactions. Automated detection systems reduce human error and speed up verification workflows.
+
+What HOG features are and why they work for signatures
+---------------------------------------------------------
+Histogram of Oriented Gradients (HOG) is a feature descriptor used in computer vision for object detection. It works by counting occurrences of gradient orientation in localized portions of an image. For signatures, HOG effectively captures the distinct angles, stroke flow, and pressure variations (represented by edges) unique to an individual's handwriting. Even if a forger copies the general shape, the micro-level stroke dynamics captured by HOG often reveal hesitation or unnatural angles.
+
+What Hu Moments are and their 7 invariant properties
+---------------------------------------------------------
+Hu Moments are a set of seven numbers calculated using central moments that quantify the shape of an image. Their most powerful property is that they are mathematically invariant to image scale, translation, and rotation. This is vital for signatures, as a person rarely signs in the exact same size, location, or angle twice. By extracting Hu Moments, the system focuses purely on the structural geometry of the signature outline, ignoring superficial variations.
+
+Why SVM with RBF kernel is suitable for this problem
+---------------------------------------------------------
+Support Vector Machines (SVM) are highly effective classifiers in high-dimensional feature spaces, such as those produced by concatenating HOG and Hu Moments. The Radial Basis Function (RBF) kernel is particularly suitable because it can map the features into a non-linear space, handling the complex and overlapping distributions of genuine and forged signatures. Furthermore, SVM is less prone to overfitting on relatively small datasets like CEDAR compared to deep neural networks.
+
+Full pipeline description step by step
+---------------------------------------------------------
+1. Image Loading: The signature image is loaded from disk as a grayscale array.
+2. Resizing: The image is normalized to a standard 128x256 pixel dimension to ensure consistent feature extraction.
+3. Thresholding: Otsu's method automatically determines the optimal threshold to separate dark ink from the light background.
+4. Morphological Closing: Small gaps in broken strokes are connected using a 3x3 rectangular structuring element.
+5. Inversion: The binary image is inverted so that ink pixels are white (255) and background is black (0).
+6. HOG Extraction: A Histogram of Oriented Gradients descriptor captures the localized stroke orientations into a dense vector.
+7. Hu Moments Extraction: Seven log-transformed, invariant shape descriptors are calculated from the binary image.
+8. Feature Concatenation: The HOG and Hu Moment vectors are combined to form a comprehensive representation.
+9. Feature Scaling: The combined vector is standardized using a StandardScaler fitted on the training set.
+10. SVM Prediction: The trained SVM model evaluates the scaled features and outputs a Genuine or Forged classification with a confidence probability.
+
+What the CEDAR dataset contains and how it is structured
+---------------------------------------------------------
+The CEDAR Signature Dataset consists of 2640 offline signature images. It includes data from 55 distinct signers. For each signer, there are 24 genuine signatures and 24 forged signatures created by skilled forgers attempting to mimic the original. The dataset is structured into genuine and forged subsets, stored as grayscale images of roughly 150x220 pixels.
+
+3 real-world applications of signature forgery detection
+---------------------------------------------------------
+1. Banking and Finance: Automatic verification of signatures on checks, loan agreements, and withdrawal slips.
+2. Legal Documents: Authentication of wills, contracts, and property deeds to prevent disputes.
+3. Ballot Verification: Validating voter signatures on mail-in ballots during elections.
+
+3 limitations of HOG+SVM approach
+---------------------------------------------------------
+1. Feature Engineering Dependency: Relies heavily on manually chosen parameters for HOG and Hu Moments, which may not generalize to all signing styles.
+2. Sensitivity to Background Noise: Heavy noise, stamps, or complex backgrounds can corrupt the morphological thresholding and ruin feature extraction.
+3. Lack of Sequential Data: As an "offline" method, it cannot capture the speed, acceleration, or pressure of the pen in real-time, which are strong indicators of forgery.
+
+3 improvements possible with deep learning
+---------------------------------------------------------
+1. Convolutional Neural Networks (CNNs): Can automatically learn hierarchical, optimal features directly from pixels without manual HOG tuning.
+2. Siamese Networks: Deep metric learning can be used to compare a test signature directly against a reference signature, creating a highly accurate verification system.
+3. Data Augmentation: Deep learning models can benefit massively from artificial augmentations (rotations, elastic distortions) to improve robustness.
+
+Suggested report structure with section headings
+---------------------------------------------------------
+1. Introduction & Motivation
+2. Dataset Description (CEDAR)
+3. Methodology
+   3.1. Image Preprocessing
+   3.2. Feature Extraction (HOG + Hu Moments)
+   3.3. Classification (SVM + RBF Kernel)
+4. Experimental Setup & Evaluation Metrics
+5. Results & Discussion
+   5.1. Feature Ablation Study
+   5.2. Kernel Performance Comparison
+   5.3. Precision-Recall Tradeoffs
+6. Conclusion & Future Work
+
+Which output figures to screenshot for the report
+---------------------------------------------------------
+- output/pipeline.png: To visually demonstrate the 6 steps of feature processing.
+- output/feature_ablation.png: To prove why combining HOG and Hu Moments is better than either alone.
+- output/kernel_comparison.png: To justify the choice of the RBF kernel.
+- output/confusion_matrix.png: To show the final classification accuracy and error distribution.
+- output/pr_curve.png: To discuss the tradeoff between accepting forgeries vs rejecting genuine signatures.
+
+Expected accuracy range on CEDAR dataset
+---------------------------------------------------------
+Literature suggests that traditional Machine Learning approaches (like HOG/LBP + SVM) typically achieve an accuracy range of 85% - 95% on the CEDAR dataset, depending on the exact train/test split and hyperparameter optimization.

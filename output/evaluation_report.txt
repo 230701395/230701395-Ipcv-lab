@@ -1,0 +1,24 @@
+--- EVALUATION REPORT ---
+Total dataset size: 80
+HOG feature dimension: 16740
+Hu Moments dimension: 7
+Combined dimension: 16747
+
+--- Experiment 1: Feature Ablation ---
+Feature Set     | Accuracy   | F1        
+HOG-only        |  31.2%     |  42.1%
+Hu-only         |  31.2%     |  15.4%
+HOG+Hu          |  31.2%     |  42.1%
+
+--- Experiment 2: SVM Kernel Comparison ---
+Kernel     | Accuracy   | Training Time  
+linear     |  25.0%     | 0.3734 sec
+rbf        |  31.2%     | 0.4279 sec
+poly       |  25.0%     | 0.3789 sec
+
+--- Recommendation ---
+Best Configuration: RBF Kernel with HOG+Hu combined features.
+Notes on Tradeoff: 
+False Positives (Genuine rejected): Annoying for user, delays transactions.
+False Negatives (Forged accepted): Dangerous, causes financial loss.
+Depending on the domain, decision threshold can be adjusted using predict_proba.
